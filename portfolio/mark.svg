@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <g fill="#394aff" transform="rotate(12 20 20)">
+    <rect x="16.5" y="0.5" width="7" height="39" rx="1.4" id="ray"/>
+    <use href="#ray" transform="rotate(45 20 20)"/>
+    <use href="#ray" transform="rotate(90 20 20)"/>
+    <use href="#ray" transform="rotate(135 20 20)"/>
+  </g>
+</svg>
