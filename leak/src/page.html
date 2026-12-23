@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#80dcf7">
+<meta name="description" content="海盐公寓的客厅里游进了鱼。穿上雨衣，顺着水迹，去楼上找出漏水的真相。">
+<title>楼下说我家漏水了 · 海盐公寓</title>
+<meta property="og:title" content="楼下说我家漏水了">
+<meta property="og:description" content="你家漏下来的水里，怎么还有鱼？走进海盐公寓，上楼查漏。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shiyirong0128.github.io/DS_WORK2/leak/cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23083956'/%3E%3Cpath d='M24 6Q12 21 12 29a12 12 0 0 0 24 0Q36 21 24 6' fill='%23ffdc48'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="game">
+<canvas id="port" aria-label="海边的五层剖面公寓。点发光标记调查，拖动画面环视，方向键或 WASD 移动。" tabindex="0"></canvas>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg">
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM17 10l4 4m0-4-4 4"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-1v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><path d="M3 21h18M6 21V4h12v17M10 8h4m-4 4h4m-4 4h4"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2Q5 11 5 14a7 7 0 0 0 14 0q0-3-7-12Z" fill="currentColor" stroke="none"/><path d="M8.5 14q.1 2.5 2 3" stroke="#fff"/></symbol>
+</svg>
+<header><div id="location">
+<svg viewBox="0 0 52 52" class="badge" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#083a59"/><path fill="#fff4ce" d="M10 23 26 10l16 13v3H10zM15 27h22v13H15z"/><path d="M21 28v5m10-5v5" stroke="#0e4259" stroke-width="4"/><path d="M8 38q5-5 10 0t10 0t10 0t8 0" stroke="#51dcff" stroke-width="4" fill="none"/></svg>
+<span>海盐公寓</span></div>
+<div class="tools">
+<button id="home" class="circle" hidden aria-label="回到封面" title="回到封面"><svg><use href="#back"/></svg></button>
+<button id="pan" class="circle" hidden aria-label="查看建筑剖面" title="查看建筑剖面"><svg><use href="#building"/></svg></button>
+<button id="audio" class="circle" aria-label="打开声音" title="打开声音" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+</div></header>
+<section id="cover">
+  <div class="title">
+    <div class="notice"><svg viewBox="0 0 24 24"><use href="#drop"/></svg> 101 室的报修单</div>
+    <h1><span>楼下说我家</span><span class="big">漏水了<span class="bang">!</span><svg viewBox="0 0 64 58" fill="#fffadd"><path d="M7 43C8 23 27-1 36 9s-13 25-29 34Zm22 4C44 29 62 27 61 38S43 48 29 47Z"/></svg></span></h1>
+    <p>“你家漏下来的水里，怎么还有鱼？”</p>
+  </div>
+  <button class="primary" id="start">上楼查漏<svg><use href="#up"/></svg></button>
+</section>
+<section id="play" hidden>
+  <div id="floor"><b id="num"></b><span id="room"></span><div id="progress"></div></div>
+  <div id="markers"></div>
+  <div id="caption"><div><strong id="who"></strong><p id="say" aria-live="polite"></p></div><button class="primary" id="action"></button></div>
+  <div id="tip">拖动环视 · 点地面移动</div>
+</section>
+<section id="ending" hidden>
+  <div class="notice">海盐公寓 · 报修回执</div>
+  <h2>雨停了！</h2>
+  <p>原来有人给云浇水，忘了关花洒。</p>
+  <blockquote>“水倒是不漏了，<br>鲸鱼怎么游到楼下了？”<small>—— 301 室的新消息</small></blockquote>
+  <button class="primary" id="retry"><svg><use href="#again"/></svg>再查一次</button>
+</section>
+<div id="section" aria-label="各层建筑标高，单位米" hidden></div>
+<button id="return" class="primary" hidden>回到现场<svg><use href="#up"/></svg></button>
+<div id="error" hidden></div>
+</main>
+<script>/*CODE*/</script>
+</body></html>
