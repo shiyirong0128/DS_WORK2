@@ -1,0 +1,11 @@
+{
+  "mainLightPitch": 29,
+  "mainLightYaw": 24,
+  "mainLightColor": "#fff0dd",
+  "mainLightStrength": 1.16,
+  "shadowStrength": 0.55,
+  "fogColor": "#92e0f5",
+  "startFog": 38,
+  "endFog": 100,
+  "flareEnable": false
+}

@@ -279,3 +279,5 @@ function exportHouse(root) {
 
 if (require.main === module) exportHouse(__dirname);
 module.exports = exportHouse;
+module.exports.flatten = flatten;
+module.exports.glb = glb;

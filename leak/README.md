@@ -1,6 +1,6 @@
 # 楼下说我家漏水了
 
-[打开网页版](https://shiyirong0128.github.io/DS_WORK2/leak/) · [建筑模型](models/Apartment.glb) · [抖音世界 SDK 素材说明](unity/README.md)
+[抖音造世界原生工程](creator/README.md) · [打开网页版](https://shiyirong0128.github.io/DS_WORK2/leak/) · [建筑模型](models/Apartment.glb) · [抖音世界 SDK 素材说明](unity/README.md)
 
 > 你家漏下来的水里，怎么还有鱼？
 
@@ -26,4 +26,4 @@
 - 用 Node.js 22.2 或更新版本在本目录运行 `node build.cjs` 生成单文件网页版。运行 `node export.cjs` 生成整栋与分层模型、世界 SDK 网格。Three.js r160 的许可见 [MIT 原文](vendor/three.LICENSE.txt)。
 - `models/Apartment.glb` 包含整栋公寓，另有四个住宅楼层和屋顶的独立文件。建模以一楼地面中心为原点，Y 轴向上，正 Z 朝剖面外。分层文件共用同一原点。场景中的 `wet/` 标记需要退水时隐藏的物件，`Sunny` 是完结时显示的彩虹。GLB 保留几何与调色板，游戏逻辑单独实现。
 - [Unity 目录](unity/) 提供面向抖音世界 SDK 2.23.2 的场景生成器、网格与交互脚本。官方 SDK 不随仓库分发。运行 `lua tests/stations.lua` 可模拟触发、收线、点灯、关水和重玩。SDK 调试器内的交互与真机效果尚待验证。
-- 页面的试玩地址由 GitHub Pages 提供。平台内的世界需要在抖音官方工具中生成、验证并通过发布审核。
+- `creator/` 是抖音造世界编辑器的原生版本。在主世界中从码头走入公寓，靠近物件触发交互，沿右侧外楼梯逐层调查。使用 17 个模型实例与 11 个触发区域。已在编辑器本地运行里实走四段楼梯，完成七个互动并验证关水显虹。开场相机展示剖面，结局抬头看云。GitHub Pages 链接仅对应独立网页版。
