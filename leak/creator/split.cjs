@@ -6,14 +6,18 @@ const vm = require('node:vm');
 const THREE = require('../vendor/three.min.js');
 const { flatten, glb } = require('../export.cjs');
 
-const output = path.resolve(__dirname, '../../.qa/leak/parts');
+const output = path.resolve(process.argv[2] || path.join(__dirname, '../../.qa/leak/parts'));
 fs.mkdirSync(output, { recursive: true });
 const context = { THREE, console };
 for (const script of ['core', 'furniture', 'marine', 'house', 'island']) {
   const filename = path.resolve(__dirname, '../src', script + '.js');
   vm.runInNewContext(fs.readFileSync(filename, 'utf8'), context, { filename });
 }
+const geometry = require('./geometry.cjs');
+geometry.install(context);
 const { levels } = context.buildHouse();
+geometry.prepare(context, levels);
+require('./waterline.cjs')(context, levels);
 const parts = [];
 const xyz = v => v.toArray().map(n => +n.toFixed(6));
 const bounds = b => ({ min: xyz(b.min), max: xyz(b.max) });

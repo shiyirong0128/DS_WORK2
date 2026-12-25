@@ -11,15 +11,20 @@
 
 ## 安装交互
 
-在 `DS_WORK2` 下运行第一条命令仅生成本地 JS 文件。确认目标后，将后续命令的 `PREFAB_ID` 换为当前实际预制体 ID。第二条会通过官方编辑器修改该预制体。
+如果已经按[工程说明](../README.md)完整装配，请直接进行预览检查。以下命令适用于已安装碰撞、尚未安装交互的预制体。沿用同一工作区、预制体和上一次装配返回的修订号。生成器将编辑器 2.0.2 所需的脚本目录写为 `wprefabs/<预制体 ID>/scripts/`。
 
 ```powershell
-node leak/creator/logic/index.cjs .qa/leak/logic.js
-douyin-world authoring prefab execute PREFAB_ID --file .qa/leak/logic.js
-douyin-world authoring prefab validate PREFAB_ID
+$workspace = '<项目目录>/ai-sessions/<工作区 ID>'
+$prefab = '<新预制体 ID>'
+$rev = '<安装碰撞后返回的 revision>'
+node leak/creator/logic/index.cjs .qa/leak/logic.js $prefab
+douyin-world -w $workspace authoring prefab execute $prefab --file .qa/leak/logic.js --revision $rev
+douyin-world -w $workspace authoring prefab validate $prefab
 ```
 
-如果已有自己的 Scene SDK 装配脚本，可改用 `require('./leak/creator/logic/index.cjs').statement('host', 'parts')` 生成语句，放在已有装配脚本最后一个 `return` 之前。`host` 是根节点句柄，`parts` 按上述英文名保存各子实例句柄。两种方式任选一种，每个新预制体安装一次。
+如果已有自己的 Scene SDK 装配脚本，可改用 `require('./leak/creator/logic/index.cjs').statement('host', 'parts', prefab)` 生成语句，放在已有装配脚本最后一个 `return` 之前。`host` 是根节点句柄，`parts` 按上述英文名保存各子实例句柄，`prefab` 是当前预制体 ID 字符串。两种方式任选一种，每个新预制体安装一次。
+
+本作共 24 处脚本绑定，包含 1 个剧情根、11 个触发器、9 件互动模型与 3 件碰撞模型。运行时检查 `CollisionBase`、`CollisionUpper`、`Guards` 均保留碰撞并关闭渲染。护栏应挡住角色，镜头在二楼浮漂前仍能看清角色全身。
 
 编辑器负责分配脚本 ID，写入 3 个脚本定义和 11 个 Box Trigger。7 处线索与 4 处楼梯提示均将回调脚本绑定到触发器所在节点。保存返回的脚本路径与 ID。后续更新请使用官方 `authoring prefab files read/write` 读写对应路径并保留原来的 `---@id` 和 `---@referenceName`，不要重复安装。
 

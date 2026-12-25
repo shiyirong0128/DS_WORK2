@@ -74,9 +74,10 @@ function LateUpdate()
     if shot == "entry" then
         local wide = 1 - smooth((t - 1.65) / 2.05)
         cam.SetDistance(2.55)
-        cam.SetYaw(10 * wide)
-        cam.SetPitch(-2 + 13 * wide)
-        cam.SetOffset(vec(0, 5.3 * wide, -20 * wide))
+        -- 竖屏也给外楼梯留出侧边余量。落到肩后时能看到脚边的线索。
+        cam.SetYaw(6 * wide)
+        cam.SetPitch(3 + 8 * wide)
+        cam.SetOffset(vec(0, 5.3 * wide, -23 * wide))
         if t >= 3.7 then release() end
     else
         local focus = smooth(t / .75) * (1 - smooth((t - 3.6) / .9))

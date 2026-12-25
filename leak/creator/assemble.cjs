@@ -8,7 +8,7 @@ if (!dir) throw Error('Usage: node assemble.cjs <receipt directory containing pa
 const k = Number(process.argv[3] || 1);
 if (!(k > 0 && k <= 2)) throw Error('Invalid scale');
 const parts = read(path.join(dir, 'parts/manifest.json')).parts.slice();
-for (const name of ['CollisionBase','CollisionUpper']) parts.push({ name, center: [0,0,0] });
+for (const name of ['CollisionBase','CollisionUpper','Guards']) parts.push({ name, center: [0,0,0] });
 const entries = parts.map(({name,center:[x,y,z]}) => {
     const receipt = read(path.join(dir, 'attach-' + name + '.json'));
     if (!receipt.ok || !receipt.data.result.root) throw Error('Missing attachment for ' + name);

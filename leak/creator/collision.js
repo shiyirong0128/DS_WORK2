@@ -1,5 +1,5 @@
 // Scene SDK operation, run via "authoring prefab execute ... --file collision.js".
-// Attach the named GLBs first. CollisionBase and CollisionUpper share the
+// Attach the named GLBs first. CollisionBase, CollisionUpper and Guards share the
 // uncentred Three.js origin. With the creator's X reflection their Unity-local
 // positions are both (0,0,0), at the same scale and rotation as the building.
 const FIRST_FLOOR_ONLY = false;
@@ -50,14 +50,15 @@ function model(name, required) {
 
 const base = model(BASE_MODEL, true);
 const upper = model(UPPER_MODEL, !FIRST_FLOOR_ONLY);
+const guards = model('Guards', true);
 const visuals = VISUALS.map(name => model(name, name === 'F1')).filter(Boolean);
 const solid = [...base.nodes, ...(!FIRST_FLOOR_ONLY ? upper.nodes : [])];
 const decorative = visuals.flatMap(v => v.nodes);
-if (new Set([...solid, ...decorative]).size !== solid.length + decorative.length) {
+if (new Set([...solid, ...guards.nodes, ...decorative]).size !== solid.length + guards.nodes.length + decorative.length) {
   throw new Error('Place collision geometry and visible models on independent branches.');
 }
 
-async function configure(handles, enableCollision) {
+async function configure(handles, enableCollision, layer = 0) {
   const values = {enableCollision, enableRigidBody: false};
   for (let index = 0; index < handles.length; index += 25) {
     const nodes = handles.slice(index, index + 25);
@@ -70,7 +71,7 @@ async function configure(handles, enableCollision) {
     }
     if (add.length) await scene.components.add({nodes: add, type, values});
     if (set.length) await scene.components.set({nodes: set, type, values});
-    if (enableCollision) await scene.nodes.update(nodes, {layer: 0});
+    if (enableCollision) await scene.nodes.update(nodes, {layer});
     const check = await scene.components.get({nodes, type});
     if (check.items.length !== nodes.length || check.items.some(r =>
       r.values?.enableCollision !== enableCollision || r.values.enableRigidBody)) {
@@ -80,6 +81,13 @@ async function configure(handles, enableCollision) {
 }
 await configure(decorative, false);
 await configure(solid, true);
+// With the avatar controller in Creator 2.0.2, layer 9 blocks walking but
+// leaves the camera free to look through the open section and stair rails.
+// Actual walls, furniture and walkable surfaces stay on the default layer.
+await configure(guards.nodes, true, 9);
+const rail = await scene.nodes.get(guards.nodes, {fields: ['name', 'active', 'layer']});
+if (rail.items.length !== guards.nodes.length || rail.items.some(n => !n.active || n.layer !== 9))
+  throw new Error('Invalid rail layer.');
 await scene.nodes.update([base.root.handle], {active: true});
 if (upper) await scene.nodes.update([upper.root.handle], {active: !FIRST_FLOOR_ONLY});
 const active = await scene.nodes.get(solid, {fields: ['name', 'active', 'layer']});

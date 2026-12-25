@@ -10,6 +10,11 @@ async function installLeak(scene, host, models, sources) {
     const gates = ['Gate1', 'Gate2', 'Gate3', 'Gate4'];
     if (!host || !models || controls.some(key => !models[key]))
         throw new Error('Expected LeakHouse and nine independent model instances.');
+    // The collider meshes keep their physics, but must never be drawn. A
+    // compressed or missing alpha texture should not turn them into walls.
+    for (const name of ['CollisionBase', 'CollisionUpper', 'Guards']) {
+        if (models[name]) controls.push(name);
+    }
     if (gates.some(key => models[key]) && !gates.every(key => models[key]))
         throw new Error('Provide all four gate instances, or omit them for clue-only stair landings.');
     if (gates.every(key => models[key])) controls.push(...gates);
@@ -27,10 +32,10 @@ async function installLeak(scene, host, models, sources) {
 
     // Copy the local Lua sources as ordinary scripts. The SDK creates and owns
     // the id/referenceName headers and the actual script/instance handles.
-    const story = await scene.scripts.create({path: 'leak-story.lua', content: sources.story});
+    const story = await scene.scripts.create({path: sources.directory + 'leak-story.lua', content: sources.story});
     if (!story.referenceName || !story.handle) throw new Error('Missing SDK script receipt.');
     const copy = (file, src) => scene.scripts.create({
-        path: file,
+        path: sources.directory + file,
         content: src.replace('"leak-story.lua"', JSON.stringify(story.referenceName))
     });
     const action = await copy('leak-action.lua', sources.action);
@@ -99,8 +104,9 @@ async function discoverLeak(scene, sources) {
     return await installLeak(scene, host, models, sources);
 }
 
-function statement(host, parts) {
-    const sources = {};
+function statement(host, parts, prefab) {
+    if (prefab && !/^[A-Za-z0-9_-]+$/.test(prefab)) throw Error('Invalid prefab identifier.');
+    const sources = {directory: prefab ? 'wprefabs/' + prefab + '/scripts/' : 'scripts/'};
     for (const key of ['story', 'action', 'part']) {
         const source = fs.readFileSync(path.join(__dirname, 'leak-' + key + '.lua'), 'utf8');
         if (/^---@(id|referenceName)\b/m.test(source)) throw new Error('Source must omit SDK-managed headers.');
@@ -117,6 +123,6 @@ function statement(host, parts) {
 
 module.exports = {statement};
 if (require.main === module) {
-    if (!process.argv[2]) throw new Error('Usage: node creator/logic/index.cjs output.js');
-    fs.writeFileSync(process.argv[2], statement() + 'return leakLogic;\n');
+    if (!process.argv[2] || !process.argv[3]) throw new Error('Usage: node leak/creator/logic/index.cjs output.js prefabId');
+    fs.writeFileSync(process.argv[2], statement(undefined, undefined, process.argv[3]) + 'return leakLogic;\n');
 }

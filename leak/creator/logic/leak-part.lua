@@ -20,6 +20,7 @@ local pivot, rest, rotation, renderers, barriers
 local lastRevision, lastTurn = -1, -1
 local threshold = {Gate1 = 1, Gate2 = 2, Gate3 = 3, Gate4 = 6}
 local lamps = {Jelly2 = 4, Jelly1 = 5, Jelly3 = 6}
+local support = Part == "CollisionBase" or Part == "CollisionUpper" or Part == "Guards"
 local visible, lit = false, false
 
 local function present(flag)
@@ -34,7 +35,10 @@ end
 
 local function sync()
     local step = story.GetStep()
-    if threshold[Part] then
+    if support then
+        -- 只关闭渲染。物理表面和触发区须在关水与重玩时一直有效。
+        present(false)
+    elseif threshold[Part] then
         present(step <= threshold[Part])
     elseif Part == "Rainbow" then
         present(step == 8)
@@ -79,7 +83,7 @@ function Update()
         pivot.localPosition = V(rest.x + .09 * math.sin(t), rest.y + .13 * math.sin(t * 1.4) + tickle * .07, rest.z)
     elseif lamps[Part] then
         local phase = t * 1.58 + lamps[Part]
-        pivot.localPosition = V(rest.x, rest.y + .16 * math.sin(phase) + (lit and .34 or 0), rest.z)
+        pivot.localPosition = V(rest.x, rest.y + .12 * math.sin(phase) + (lit and .34 or 0), rest.z)
         pivot.localEulerAngles = V(rotation.x, rotation.y + 12 * math.sin(phase), rotation.z)
     elseif Part == "Cloud" then
         pivot.localPosition = V(rest.x + .13 * math.sin(t * .82), rest.y + .105 * math.cos(t), rest.z)
